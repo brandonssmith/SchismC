@@ -3840,11 +3840,13 @@ ASTNode* parse_class_definition(ParserState *parser) {
         }
         parser_next_token(parser); /* consume ';' */
         
-        /* Create member node */
+            /* Create member node */
         ASTNode *member_node = ast_node_new(NODE_VARIABLE, line, column);
         if (member_node) {
-            member_node->data.variable.type = member_type;
-            member_node->data.variable.name = member_name;
+    member_node->data.variable.type = (U8*)strdup((char*)member_type->data.type_specifier.type);
+    member_node->data.variable.name = member_name;
+    ast_node_free(member_type);
+
             
             /* Add to members list */
             if (!members) {
